@@ -92,7 +92,7 @@
     if (event.target.id === 'quantity_wanted' || event.target.closest('.product-variants')) schedule();
   });
   document.addEventListener('click', function (event) {
-    if (event.target && event.target.closest && event.target.closest(ROOT + ' .bootstrap-touchspin')) {
+    if (event.target && event.target.closest && event.target.closest('.bootstrap-touchspin') && root.contains(event.target)) {
       window.setTimeout(refresh, 0);
       window.setTimeout(refresh, 100);
     }
