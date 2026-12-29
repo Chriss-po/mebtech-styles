@@ -1,0 +1,12 @@
+/* MebTech PDP — image click zoom test
+ * TEST ONLY. Remove this stylesheet link to roll back.
+ */
+#main-product-wrapper.mt-pdp-v5 .mt-pdp-v4-gallery .mt-pdp-v44-zoom-toolbar,
+#main-product-wrapper.mt-pdp-v4 .mt-pdp-v4-gallery .mt-pdp-v44-zoom-toolbar {
+  display: none !important;
+}
+
+#main-product-wrapper.mt-pdp-v5 .mt-pdp-v4-gallery #product-images-large .product-lmage-large > img,
+#main-product-wrapper.mt-pdp-v4 .mt-pdp-v4-gallery #product-images-large .product-lmage-large > img {
+  cursor: zoom-in;
+}
