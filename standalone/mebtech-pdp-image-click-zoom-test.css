@@ -13,3 +13,53 @@
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='8' fill='white' stroke='%231f2933' stroke-width='2.5'/%3E%3Cpath d='M19 19L27 27' stroke='%231f2933' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M13 9V17M9 13H17' stroke='%231f2933' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, zoom-in;
   }
 }
+
+
+/* Quantity controls: use explicit + / − symbols while preserving native buttons. */
+#main-product-wrapper.mt-pdp-v5 .product-quantity .bootstrap-touchspin-up,
+#main-product-wrapper.mt-pdp-v4 .product-quantity .bootstrap-touchspin-up,
+#main-product-wrapper.mt-pdp-v5 .product-quantity .bootstrap-touchspin-down,
+#main-product-wrapper.mt-pdp-v4 .product-quantity .bootstrap-touchspin-down {
+  align-items: center;
+  justify-content: center;
+  font-size: 0;
+}
+
+#main-product-wrapper.mt-pdp-v5 .product-quantity .bootstrap-touchspin-up i,
+#main-product-wrapper.mt-pdp-v4 .product-quantity .bootstrap-touchspin-up i,
+#main-product-wrapper.mt-pdp-v5 .product-quantity .bootstrap-touchspin-down i,
+#main-product-wrapper.mt-pdp-v4 .product-quantity .bootstrap-touchspin-down i {
+  display: none !important;
+}
+
+#main-product-wrapper.mt-pdp-v5 .product-quantity .bootstrap-touchspin-up::before,
+#main-product-wrapper.mt-pdp-v4 .product-quantity .bootstrap-touchspin-up::before {
+  content: "+";
+  font-size: 22px;
+  line-height: 1;
+}
+
+#main-product-wrapper.mt-pdp-v5 .product-quantity .bootstrap-touchspin-down::before,
+#main-product-wrapper.mt-pdp-v4 .product-quantity .bootstrap-touchspin-down::before {
+  content: "−";
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* Quantity total is additional information; native unit price remains unchanged. */
+#main-product-wrapper.mt-pdp-v5 .mt-pdp-qty-total,
+#main-product-wrapper.mt-pdp-v4 .mt-pdp-qty-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#main-product-wrapper.mt-pdp-v5 .mt-pdp-qty-total__value,
+#main-product-wrapper.mt-pdp-v4 .mt-pdp-qty-total__value {
+  font-weight: 700;
+  white-space: nowrap;
+}
