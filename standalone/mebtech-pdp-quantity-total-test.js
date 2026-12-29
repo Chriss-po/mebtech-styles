@@ -37,10 +37,21 @@
     }).format(amount);
   }
 
-  function ensureRow(priceNode) {
-    if (!priceNode) return null;
-    var anchor = priceNode.closest('.current-price') || priceNode.parentElement;
-    if (!anchor || !anchor.parentElement) return null;
+  function ensurePlusSymbol() {
+    var button = root.querySelector('.product-quantity .bootstrap-touchspin-up');
+    if (!button) return;
+    if (!button.querySelector('.mt-pdp-qty-plus')) {
+      var symbol = document.createElement('span');
+      symbol.className = 'mt-pdp-qty-plus';
+      symbol.setAttribute('aria-hidden', 'true');
+      symbol.textContent = '+';
+      button.appendChild(symbol);
+    }
+  }
+
+  function ensureRow() {
+    var quantityWrap = root.querySelector('.product-quantity .col-add-qty .qty');
+    if (!quantityWrap) return null;
 
     if (!row || !row.isConnected) {
       row = document.createElement('div');
@@ -54,13 +65,14 @@
       row.append(label, valueNode);
     }
 
-    if (row.parentElement !== anchor.parentElement || row.previousElementSibling !== anchor) {
-      anchor.insertAdjacentElement('afterend', row);
+    if (row.parentElement !== quantityWrap.parentElement || row.previousElementSibling !== quantityWrap) {
+      quantityWrap.insertAdjacentElement('afterend', row);
     }
     return row;
   }
 
   function refresh() {
+    ensurePlusSymbol();
     var input = root.querySelector('#quantity_wanted');
     var priceNode = getPriceNode();
     var price = getPrice();
@@ -72,8 +84,8 @@
       return;
     }
 
-    ensureRow(priceNode);
-    if (!row || !valueNode) return;
+    ensureRow();
+    if (!row || !valueNode || !row.isConnected) return;
     row.hidden = false;
     valueNode.textContent = formatAmount(price * quantity) + '\u00a0' + getCurrencyLabel();
   }
