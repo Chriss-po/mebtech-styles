@@ -7,31 +7,41 @@
 
   var ROOT_SELECTOR = '#main-product-wrapper.mt-pdp-v5, #main-product-wrapper.mt-pdp-v4';
   var IMAGE_SELECTOR = ROOT_SELECTOR + ' #product-images-large .product-lmage-large > img';
+  var EASYZOOM_SELECTOR = ROOT_SELECTOR + ' .easyzoom-product';
 
   if (window.MTPDPImageClickZoomTest) return;
   window.MTPDPImageClickZoomTest = true;
 
   document.addEventListener('click', function (event) {
-    // Do not intercept EasyZoom's own trigger: it must run its native handler.
-    var clickedTrigger = event.target && event.target.closest
-      ? event.target.closest('.js-easyzoom-trigger')
-      : null;
-    if (clickedTrigger) return;
+    var target = event.target;
+    if (!target || !target.closest) return;
 
-    var image = event.target && event.target.closest
-      ? event.target.closest(IMAGE_SELECTOR)
-      : null;
+    // Let EasyZoom's own anchor handler run without recursion.
+    if (target.closest('.js-easyzoom-trigger')) return;
+
+    // In the current page DOM, clicks on the visible gallery area can land
+    // on the EasyZoom DIV itself rather than on the IMG element.
+    var easyZoom = target.closest(EASYZOOM_SELECTOR);
+    if (easyZoom) {
+      var easyZoomTrigger = easyZoom.querySelector('.js-easyzoom-trigger');
+      if (easyZoomTrigger) {
+        event.preventDefault();
+        easyZoomTrigger.click();
+      }
+      return;
+    }
+
+    // Fallback for layouts where the image receives the click directly.
+    var image = target.closest(IMAGE_SELECTOR);
     if (!image) return;
 
     var slide = image.closest('.slick-slide');
     if (!slide) return;
 
-    // Desktop: the EasyZoom container is a sibling of the image container
-    // inside the same Slick slide, not a descendant of the image.
-    var easyZoomTrigger = slide.querySelector('.easyzoom-product > .js-easyzoom-trigger');
-    if (easyZoomTrigger) {
+    var slideEasyZoomTrigger = slide.querySelector('.easyzoom-product > .js-easyzoom-trigger');
+    if (slideEasyZoomTrigger) {
       event.preventDefault();
-      easyZoomTrigger.click();
+      slideEasyZoomTrigger.click();
       return;
     }
 
