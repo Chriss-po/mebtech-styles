@@ -1,4 +1,4 @@
-/* MebTech PDP — image click zoom test
+/* MebTech PDP — image click opens the native product modal
  * TEST ONLY. Does not modify the existing PDP bundle.
  * Rollback: remove this script include from PrestaShop.
  */
@@ -6,8 +6,7 @@
   'use strict';
 
   var ROOT_SELECTOR = '#main-product-wrapper.mt-pdp-v5, #main-product-wrapper.mt-pdp-v4';
-  var IMAGE_SELECTOR = ROOT_SELECTOR + ' #product-images-large .product-lmage-large > img';
-  var EASYZOOM_SELECTOR = ROOT_SELECTOR + ' .easyzoom-product';
+  var GALLERY_SELECTOR = ROOT_SELECTOR + ' #product-images-large';
 
   if (window.MTPDPImageClickZoomTest) return;
   window.MTPDPImageClickZoomTest = true;
@@ -16,40 +15,30 @@
     var target = event.target;
     if (!target || !target.closest) return;
 
-    // Let EasyZoom's own anchor handler run without recursion.
-    if (target.closest('.js-easyzoom-trigger')) return;
+    var gallery = target.closest(GALLERY_SELECTOR);
+    if (!gallery) return;
 
-    // In the current page DOM, clicks on the visible gallery area can land
-    // on the EasyZoom DIV itself rather than on the IMG element.
-    var easyZoom = target.closest(EASYZOOM_SELECTOR);
-    if (easyZoom) {
-      var easyZoomTrigger = easyZoom.querySelector('.js-easyzoom-trigger');
-      if (easyZoomTrigger) {
-        event.preventDefault();
-        easyZoomTrigger.click();
-      }
-      return;
-    }
+    // Preserve native controls: arrows and the native expander itself.
+    if (target.closest('.slick-arrow, .expander')) return;
 
-    // Fallback for layouts where the image receives the click directly.
-    var image = target.closest(IMAGE_SELECTOR);
-    if (!image) return;
+    // Only image-area clicks should open the viewer. Thumbnail controls,
+    // toolbar, and other gallery UI remain untouched.
+    var imageArea = target.closest('.product-lmage-large');
+    if (!imageArea) return;
 
-    var slide = image.closest('.slick-slide');
-    if (!slide) return;
+    var slide = imageArea.closest('.slick-slide');
+    if (!slide || slide.classList.contains('slick-cloned')) return;
 
-    var slideEasyZoomTrigger = slide.querySelector('.easyzoom-product > .js-easyzoom-trigger');
-    if (slideEasyZoomTrigger) {
-      event.preventDefault();
-      slideEasyZoomTrigger.click();
-      return;
-    }
+    // Use the same native IQIT/PrestaShop modal trigger as the original
+    // PDP "Збільшити" button. EasyZoom's empty sibling anchor is not the
+    // viewer used by the existing PDP toolbar.
+    var nativeExpander = slide.querySelector(':scope > div > .product-lmage-large > .expander') ||
+      imageArea.querySelector(':scope > .expander') ||
+      slide.querySelector('.product-lmage-large > .expander');
 
-    // Mobile/fallback: use the existing IQIT/PrestaShop expander.
-    var nativeExpander = slide.querySelector('.product-lmage-large > .expander');
-    if (nativeExpander) {
-      event.preventDefault();
-      nativeExpander.click();
-    }
+    if (!nativeExpander) return;
+
+    event.preventDefault();
+    nativeExpander.click();
   }, true);
 })();
